@@ -1,0 +1,67 @@
+<html>
+  <head>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+<%- include('header') %>
+
+
+<main>
+  <div class="container">
+  <div class="game-container">
+  <img class="game-image" src="<%= image_url %>" />
+  <div class="game-info">
+  <h1 class="page-heading"><%= name %></h1>
+
+  <!-- Price -->
+  <div class="game-price">
+    <h3>Price</h3>
+    $<%= price %>
+  </div>
+
+  <!-- Genres -->
+
+<div>
+  <h3>Genres</h3>
+  <ul class="game-genres">
+    <% genres.forEach(genre => { %>
+      <li class="game-card-genre">
+        <%= genre.name %>
+      </li>
+    <% }) %>
+  </ul>
+</div>
+  <!-- Developers -->
+  <section class="developers">
+    <h3>Developers</h3>
+    <ul class="developers-list">
+      <% developers.forEach(dev => { %>
+        <li class="developer-item">
+          <%= dev.name %>
+        </li>
+      <% }) %>
+    </ul>
+  </section>
+
+<div>
+  <!-- Description -->
+  <h3>Description</h3>
+  <p class="page-desc">
+    <%= description %>
+  </p>
+  </div>
+
+  <!-- Delete Game -->
+  <div>
+    <form action="/game/delete/<%= id %>" method="POST">
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" required />
+      <button type="submit">Delete Game</button>
+    </form>
+  </div>
+  </div>
+  </div>
+  </div>
+</main>
+  </body>
+</html>

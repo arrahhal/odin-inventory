@@ -1,0 +1,7 @@
+<div class="container">
+<div class="game-grid">
+	<% genres.forEach(genre => { %>
+		<%- include('genre-card', { ...genre }) %>
+	<% }) %>
+</div>
+</div>

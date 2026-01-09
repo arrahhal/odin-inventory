@@ -1,0 +1,12 @@
+<a href="/game/<%= id %>">
+<div class="game-card">
+  <img src="<%= image_url %>" class="game-card-image"/>
+  <p class="game-card-name"><%= name %></p>
+  <ul class="game-genres">
+    <% genres.forEach(genre => { %>
+    	<li class="game-card-genre"><%= genre.name %></li>
+    <% }); %>
+  </ul>
+  <p class="game-card-desc"><%= description %></p>
+</div>
+</a>
